@@ -21,7 +21,7 @@ const local = () => (fs.existsSync(FILE) ? JSON.parse(fs.readFileSync(FILE, "utf
 const save = (d) => fs.writeFileSync(FILE, JSON.stringify(d, null, 2));
 
 const app = express();
-app.use(express.json());
+app.use(express.json()):
 fs.mkdirSync("uploads", { recursive: true });
 app.use("/uploads", express.static("uploads", { maxAge: "1h" }));
 const SECRET = process.env.SESSION_SECRET || randomUUID();
