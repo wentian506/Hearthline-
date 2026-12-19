@@ -1,0 +1,38 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: Hearthline backend - DynamoDB, S3, SNS
+Parameters:
+  AlertEmail: {Type: String, Description: Email that receives critical alerts}
+Resources:
+  Table:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions: [{AttributeName: id, AttributeType: S}]
+      KeySchema: [{AttributeName: id, KeyType: HASH}]
+  Bucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      PublicAccessBlockConfiguration: {BlockPublicAcls: true, BlockPublicPolicy: true, IgnorePublicAcls: true, RestrictPublicBuckets: true}
+      CorsConfiguration:
+        CorsRules: [{AllowedMethods: [PUT, GET], AllowedOrigins: ["*"], AllowedHeaders: ["*"]}]
+  Topic:
+    Type: AWS::SNS::Topic
+  Sub:
+    Type: AWS::SNS::Subscription
+    Properties: {TopicArn: !Ref Topic, Protocol: email, Endpoint: !Ref AlertEmail}
+  AppPolicy:
+    Type: AWS::IAM::ManagedPolicy
+    Properties:
+      PolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - {Effect: Allow, Action: [dynamodb:PutItem, dynamodb:GetItem, dynamodb:Scan, dynamodb:UpdateItem, dynamodb:DeleteItem], Resource: !GetAtt Table.Arn}
+          - {Effect: Allow, Action: [s3:PutObject, s3:GetObject, s3:DeleteObject], Resource: !Sub "${Bucket.Arn}/*"}
+          - {Effect: Allow, Action: s3:ListBucket, Resource: !GetAtt Bucket.Arn}
+          - {Effect: Allow, Action: bedrock:InvokeModel, Resource: "*"}
+          - {Effect: Allow, Action: [sns:Publish, sns:GetTopicAttributes], Resource: !Ref Topic}
+Outputs:
+  APP_POLICY_ARN: {Value: !Ref AppPolicy}
+  TABLE_NAME: {Value: !Ref Table}
+  BUCKET_NAME: {Value: !Ref Bucket}
+  TOPIC_ARN: {Value: !Ref Topic}

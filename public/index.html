@@ -1,0 +1,15 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Hearthline // winter relief on AWS</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet"><link rel="stylesheet" href="/style.css"></head>
+<body data-p="home"><div class="w"><div id="nav"></div>
+<section class="hero"><div><div class="cmd" id="typed"></div><h1>Cold night.<br><u>Dispatch</u> the warmth.</h1>
+<p class="lead">Hearthline connects families who need blankets, shelter or a hot meal with volunteers nearby — and alerts them instantly when it is critical.</p>
+<div class="btns"><a class="btn f" href="/dashboard">open dashboard →</a><a class="btn o" href="/faq">read the faq</a></div>
+<div class="n"><div><b id="n1">0</b>open needs</div><div><b id="n2">0</b>in progress</div><div><b id="n3">0</b>people helped</div></div></div>
+<div class="radar"><div class="cross"></div><div class="sweep"></div><div id="blips"></div><div class="rl">LIVE SIGNAL RADAR</div></div></section>
+<section class="sec" id="how"><h2 class="t rv">The problem</h2><p class="lead rv">Help exists, but it can't find the people in time. Blankets and rooms sit unused on one street while a family shivers on the next, and requests vanish in group chats.</p>
+<div class="g4"><div class="card rv"><i>01</i><h3>Post</h3><p>Ask or offer in under a minute, with a photo.</p></div><div class="card rv"><i>02</i><h3>Alert</h3><p>Critical needs trigger an instant SNS alert.</p></div><div class="card rv"><i>03</i><h3>Claim</h3><p>One volunteer claims it. No double help.</p></div><div class="card rv"><i>04</i><h3>Deliver</h3><p>Marked delivered, counted as real impact.</p></div></div></section>
+<section class="sec"><h2 class="t rv">Built on AWS</h2><div class="g3"><div class="card rv"><i>DynamoDB</i><h3>Never loses a request</h3><p>Conditional updates make sure only one volunteer can claim an item.</p></div><div class="card rv"><i>S3</i><h3>Photos, kept private</h3><p>Uploaded straight from the browser with short-lived presigned links.</p></div><div class="card rv"><i>SNS</i><h3>Instant alerts</h3><p>Volunteers are emailed the moment a critical need is posted.</p></div></div>
+<div class="btns rv"><a class="btn f" href="/dashboard">try it live →</a></div></section>
+<div id="foot"></div></div>
+<script src="/common.js"></script><script>(async()=>{for(const ch of"$ hearthline boot --region ap-south-1"){$("#typed").textContent+=ch;await sleep(26)}})();
+const ld=async()=>{const d=await J("/api/requests");counts(d);blips(d)};ld();setInterval(ld,15000);new EventSource("/api/stream").onmessage=ld</script></body></html>

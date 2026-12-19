@@ -1,0 +1,16 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FAQ // Hearthline</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet"><link rel="stylesheet" href="/style.css"></head>
+<body data-p="faq"><div class="w"><div id="nav"></div><section class="sec" style="margin-top:28px"><div class="cmd" id="typed"></div><h1 style="font-size:clamp(32px,6vw,56px)">Questions, <u>answered</u>.</h1><p class="lead">Everything about how Hearthline works and how your data is handled.</p>
+<div style="margin-top:22px">
+<details open><summary>What is Hearthline?</summary><p>A live board that connects people who need winter help (blankets, shelter, hot meals) with volunteers who can give it, and tracks each request until it is delivered.</p></details>
+<details><summary>How do I ask for help?</summary><p>Open the dashboard, choose "need", say what and where, add a phone number, and post. Mark it critical if it cannot wait — volunteers get an instant alert.</p></details>
+<details><summary>How do I volunteer or offer something?</summary><p>Pick "offer" to post what you can give, or press respond on any open need. Once you claim it, nobody else can, so help is never duplicated.</p></details>
+<details><summary>What do posted, claimed and delivered mean?</summary><p>Posted: the request is live. Claimed: a volunteer is on it. Delivered: the helper confirmed it reached the person. Only delivered requests count as people helped.</p></details>
+<details><summary>Which AWS services does it use?</summary><p>DynamoDB stores requests, S3 stores photos privately, SNS sends critical alerts, and CloudFormation creates all of it with one template.</p></details>
+<details id="privacy"><summary>Is my phone number safe?</summary><p>It is shown only on the request so a helper can reach you. Post only what you are comfortable sharing, and remove sensitive details from photos.</p></details>
+<details><summary>Does it work without AWS?</summary><p>Yes. With no AWS settings it runs in local demo mode and saves to a file. The dashboard shows which mode is active.</p></details>
+<details id="safety"><summary>Safety tips</summary><p>Meet helpers in public or well-lit places, share only what is needed, and call emergency services for medical emergencies. Hearthline coordinates help; it does not replace emergency services.</p></details>
+<details id="terms"><summary>Terms of use</summary><p>Post honest requests, respect volunteers, and never share other people's private details. Requests that abuse the board may be removed.</p></details>
+<details><summary>Who built this?</summary><p>Made by @MD for the WeMakeDevs x AWS Winter Hacks.</p></details></div>
+<div class="btns"><a class="btn f" href="/dashboard">go to dashboard →</a></div></section><div id="foot"></div></div>
+<script src="/common.js"></script><script>(async()=>{for(const ch of"$ hearthline help --faq"){$("#typed").textContent+=ch;await sleep(30)}})();if(location.hash)document.querySelector(location.hash)?.setAttribute("open","")</script></body></html>
